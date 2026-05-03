@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Socket.IO Test</title>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+    <h1>Socket.IO Connection Test</h1>
+    <div id="status">Connecting...</div>
+    <div id="logs"></div>
+    
+    <button onclick="testNotification()">Test Notification</button>
+    <button onclick="testChat()">Test Chat</button>
+    
+    <script>
+        const socket = io('http://localhost:5000', {
+            transports: ['websocket']
+        });
+        
+        const statusDiv = document.getElementById('status');
+        const logsDiv = document.getElementById('logs');
+        
+        function log(message) {
+            logsDiv.innerHTML += '<div>' + new Date().toLocaleTimeString() + ': ' + message + '</div>';
+        }
+        
+        socket.on('connect', () => {
+            statusDiv.innerHTML = 'Connected! Socket ID: ' + socket.id;
+            log('Connected to server');
+            
+            // Register as a test user
+            socket.emit('register', { userId: 'test-user-123', role: 'patient' });
+            log('Registered as test user');
+        });
+        
+        socket.on('disconnect', () => {
+            statusDiv.innerHTML = 'Disconnected';
+            log('Disconnected from server');
+        });
+        
+        socket.on('notification', (data) => {
+            log('Received notification: ' + JSON.stringify(data));
+        });
+        
+        socket.on('chat:message', (data) => {
+            log('Received chat message: ' + JSON.stringify(data));
+        });
+        
+        function testNotification() {
+            socket.emit('notify', { 
+                toUserId: 'test-user-123', 
+                notification: { 
+                    title: 'Test Notification', 
+                    body: 'This is a test notification from the server' 
+                } 
+            });
+            log('Sent test notification');
+        }
+        
+        function testChat() {
+            socket.emit('chat:message', {
+                toUserId: 'test-user-123',
+                message: 'Hello from test page!',
+                fromUserId: 'test-user-123'
+            });
+            log('Sent test chat message');
+        }
+    </script>
+</body>
+</html>

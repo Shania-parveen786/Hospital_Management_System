@@ -1,0 +1,10 @@
+file:///Users/arjunkumargond/Downloads/HOSPITAL%20MANAGEMENT%20SYSTEM/backend/router/telemedicineRouter.js:25
+import { isAuthenticated, isAdminAuthenticated } from "../middlewares/auth.js";
+         ^^^^^^^^^^^^^^^
+SyntaxError: The requested module '../middlewares/auth.js' does not provide an export named 'isAuthenticated'
+    at ModuleJob._instantiate (node:internal/modules/esm/module_job:228:21)
+    at async ModuleJob.run (node:internal/modules/esm/module_job:335:5)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:647:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.18.0

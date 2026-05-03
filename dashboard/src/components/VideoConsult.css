@@ -1,0 +1,303 @@
+.video-consult-container {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.consult-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+@media (min-width: 1200px) {
+  .consult-grid {
+    grid-template-columns: 1fr 2fr 1fr;
+  }
+}
+
+/* Incoming Calls */
+.incoming-calls {
+  position: relative;
+}
+
+.call-count {
+  background: linear-gradient(135deg, #60a5fa, #a78bfa);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.no-calls, .no-history {
+  text-align: center;
+  padding: 40px 20px;
+  color: #9ca3af;
+}
+
+.no-calls-icon, .no-history-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.calls-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.call-item {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 16px;
+  transition: all 0.3s ease;
+}
+
+.call-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(96, 165, 250, 0.3);
+  transform: translateY(-2px);
+}
+
+.call-info {
+  margin-bottom: 12px;
+}
+
+.caller-id {
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.call-time {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.call-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+/* Active Call */
+.active-call {
+  grid-column: span 2;
+}
+
+.call-duration {
+  background: rgba(34, 197, 94, 0.2);
+  color: #4ade80;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.video-container {
+  position: relative;
+}
+
+.video-label {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  z-index: 10;
+}
+
+.video-element {
+  width: 100%;
+  height: 300px;
+  background: #1a1a2e;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.video-element:hover {
+  border-color: rgba(96, 165, 250, 0.5);
+  transform: scale(1.02);
+}
+
+/* Call History */
+.call-history {
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.history-item {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 16px;
+  transition: all 0.3s ease;
+}
+
+.history-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateX(4px);
+}
+
+.history-info {
+  margin-bottom: 12px;
+}
+
+.patient-id {
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.call-details {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.duration {
+  color: #60a5fa;
+  font-weight: 500;
+}
+
+.call-status {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.status-badge.status-ended {
+  background: rgba(156, 163, 175, 0.2);
+  color: #9ca3af;
+  border: 1px solid rgba(156, 163, 175, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .consult-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .active-call {
+    grid-column: span 1;
+  }
+  
+  .video-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .call-actions {
+    flex-direction: column;
+  }
+  
+  .video-element {
+    height: 200px;
+  }
+  
+  .call-item, .history-item {
+    padding: 12px;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.call-item, .history-item {
+  animation: slideIn 0.4s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Pulse animation for incoming calls */
+.call-item {
+  animation: slideIn 0.4s ease-out, pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(96, 165, 250, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(96, 165, 250, 0);
+  }
+}
+
+/* Video loading states */
+.video-element:not([srcObject]) {
+  position: relative;
+}
+
+.video-element:not([srcObject])::after {
+  content: "📹";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 48px;
+  opacity: 0.3;
+}
+
+/* Call status indicators */
+.call-item.incoming {
+  border-left: 4px solid #60a5fa;
+}
+
+.call-item.urgent {
+  border-left: 4px solid #ef4444;
+  animation: urgentPulse 1s infinite;
+}
+
+@keyframes urgentPulse {
+  0%, 100% {
+    border-left-color: #ef4444;
+  }
+  50% {
+    border-left-color: #fca5a5;
+  }
+}
